@@ -30,7 +30,7 @@ steps:
   displayName: Set SemVer from git history
   inputs:
     targetType: inline
-    script: ../dotnet-gitversion /output buildserver
+    script: ../dotnet-gitversion /output build-server
     pwsh: true
 
 - task: SonarCloudPrepare@1
