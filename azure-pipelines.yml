@@ -23,7 +23,7 @@ steps:
   displayName: Install gitversion.tool
   inputs:
     targetType: inline
-    script: dotnet tool install --tool-path .. gitversion.tool
+    script: dotnet tool install --tool-path .. GitVersion.Tool --version 7.0.2
     pwsh: true
 
 - task: PowerShell@2
