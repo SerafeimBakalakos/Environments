@@ -12,7 +12,7 @@ pr:
     - develop
 
 pool:
-  vmImage: 'windows-2019'
+  vmImage: 'windows-2025'
 
 variables:
   buildPlatform: 'Any CPU'
@@ -23,14 +23,14 @@ steps:
   displayName: Install gitversion.tool
   inputs:
     targetType: inline
-    script: dotnet tool install --tool-path .. gitversion.tool
+    script: dotnet tool install --tool-path .. GitVersion.Tool --version 7.0.2
     pwsh: true
 
 - task: PowerShell@2
   displayName: Set SemVer from git history
   inputs:
     targetType: inline
-    script: ../dotnet-gitversion /output buildserver
+    script: ../dotnet-gitversion --output buildserver
     pwsh: true
 
 - task: SonarCloudPrepare@1
@@ -58,9 +58,9 @@ steps:
   displayName: "Build projects"
   inputs:
     command: 'build'
-    arguments: '--no-restore --nologo --configuration $(buildConfiguration) /p:AssemblyVersion=$(GitVersion.AssemblySemVer) /p:Version=$(GitVersion.SemVer) /p:SourceLinkCreate=true'
+    arguments: '--no-restore --nologo --configuration $(buildConfiguration) /p:AssemblyVersion=$(GitVersion_AssemblySemVer) /p:Version=$(GitVersion_SemVer) /p:SourceLinkCreate=true'
     versioningScheme: 'byEnvVar'
-    versionEnvVar: 'GitVersion.AssemblySemVer'
+    versionEnvVar: 'GitVersion_AssemblySemVer'
 
 - task: PublishSymbols@2
   displayName: "Publish symbols to Azure Devops artifacts"
@@ -109,7 +109,7 @@ steps:
     arguments: '--nologo --no-restore'
     nobuild: true
     versioningScheme: 'byEnvVar'
-    versionEnvVar: 'GitVersion.SemVer'
+    versionEnvVar: 'GitVersion_SemVer'
     verbosityPack: 'Normal'
 
 - task: CopyFiles@2
