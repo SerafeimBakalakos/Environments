@@ -6,6 +6,7 @@ calculation:
       mode: ContinuousDeployment
       label: unstable
     main:
+      regex: ^master$|^main$
       mode: ContinuousDelivery
   ignore:
     sha: []
