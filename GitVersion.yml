@@ -5,7 +5,9 @@ calculation:
       regex: ^develop(-[0-9].[0-9].[0-9])?$
       mode: ContinuousDeployment
       label: unstable
+      increment: Inherit
     main:
+      regex: ^master$|^main$
       mode: ContinuousDelivery
   ignore:
     sha: []
